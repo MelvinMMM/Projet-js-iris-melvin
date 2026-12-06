@@ -56,7 +56,6 @@ export async function loadData(earth, pulsingRings) {
   const data = await fetchAllEvents();
   const markersByCategory = buildMarkersByCategory(data.events);
 
-  // Configure static point layer properties once (avoid triggering Kapsule updates on every filter toggle)
   earth
     .pointAltitude(0.012)
     .pointRadius(0.22)

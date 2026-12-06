@@ -9,14 +9,10 @@ const EONET_CATEGORY_QUERIES = [
   { id: 'floods', query: 'status=all&category=floods&days=60&limit=100' }
 ];
 
-const countryCache = new Map();
-const pendingCountryRequests = new Map();
-let restCountriesUnavailable = false;
+export async function fetchCountryDetails() {
+  return null;
+}
 
-/**
- * Extracts a valid { lat, lng } coordinate pair from an EONET event geometry.
- * Uses the latest geometry entry and computes a centroid for Polygon geometries (e.g. floods).
- */
 export function extractEventCoords(event) {
   const geometries = event?.geometry;
   if (!Array.isArray(geometries) || geometries.length === 0) return null;
@@ -58,7 +54,6 @@ export function extractEventCoords(event) {
 }
 
 async function fetchJson(url) {
-  // No Content-Type header on GET avoids unnecessary CORS preflight OPTIONS requests
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} - ${response.statusText}`);
@@ -66,10 +61,6 @@ async function fetchJson(url) {
   return response.json();
 }
 
-/**
- * Fetches NASA EONET categories and USGS earthquakes in parallel.
- * Uses Promise.allSettled so one failing upstream feed does not break the entire globe.
- */
 export async function fetchAllEvents() {
   const eonetPromises = EONET_CATEGORY_QUERIES.map(({ query }) =>
     fetchJson(`${EONET_BASE_URL}?${query}`)
@@ -123,40 +114,4 @@ export async function fetchAllEvents() {
 
 export async function fetchCountriesGeoJson() {
   return fetchJson(`${import.meta.env.BASE_URL}datasets/ne_110m_admin_0_countries.geojson`);
-}
-
-/**
- * Fetches country metadata from RestCountries with caching, in-flight deduplication,
- * and automatic circuit-breaker if the legacy v3.1 endpoint is deprecated/unavailable.
- */
-export async function fetchCountryDetails(isoCode) {
-  if (!isoCode || isoCode === '-99' || restCountriesUnavailable) return null;
-  if (countryCache.has(isoCode)) return countryCache.get(isoCode);
-  if (pendingCountryRequests.has(isoCode)) return pendingCountryRequests.get(isoCode);
-
-  const request = fetchJson(
-    `https://restcountries.com/v3.1/alpha/${encodeURIComponent(isoCode)}?fields=cca3,flags,capital,timezones,languages,population`
-  )
-    .then(data => {
-      if (data && data.success === false) {
-        restCountriesUnavailable = true;
-        return null;
-      }
-      const country = Array.isArray(data) ? data[0] : data;
-      if (country && (country.cca3 || country.population || country.flags)) {
-        countryCache.set(isoCode, country);
-        return country;
-      }
-      return null;
-    })
-    .catch(() => {
-      restCountriesUnavailable = true;
-      return null;
-    })
-    .finally(() => {
-      pendingCountryRequests.delete(isoCode);
-    });
-
-  pendingCountryRequests.set(isoCode, request);
-  return request;
 }

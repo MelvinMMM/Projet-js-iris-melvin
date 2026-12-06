@@ -8,9 +8,6 @@ function createInfoRow(label, value) {
   return li;
 }
 
-/**
- * Renders event details safely using DOM nodes (no HTML injection) into the container element.
- */
 export function renderLocationInfoBox(container, info = {}, onClose) {
   const cleanName =
     typeof info.name === 'string' ? info.name.replace(/\s+\d+$/, '').trim() : 'N/A';

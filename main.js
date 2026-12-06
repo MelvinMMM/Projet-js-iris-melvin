@@ -34,7 +34,6 @@ function isMobileViewport() {
 
 const initialSize = getGlobeSize();
 
-// Pass config options to the Kapsule factory so animateIn and rendererConfig take effect
 const earth = Globe({
   animateIn: false,
   rendererConfig: {
@@ -48,7 +47,6 @@ const earth = Globe({
   .width(initialSize.width)
   .height(initialSize.height);
 
-// Cap pixel ratio to prevent 4K/HiDPI fill-rate bottlenecks on integrated GPUs
 earth.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
 let resizeRafId = null;
@@ -71,10 +69,8 @@ requestAnimationFrame(() => {
   earth.pointOfView({ lat: 0, lng: 0, altitude: isMobileViewport() ? 3.9 : 2.8 }, 0);
 });
 
-// GPU-instanced pulsing rings (1 draw call for all active events)
 const pulsingRings = createPulsingRingsLayer(earth);
 
-// Lightweight cloud sphere (48x48 segments, MeshLambertMaterial, depthWrite off, raycast skipped)
 let cloudsMesh = null;
 new THREE.TextureLoader().load('assets/clouds.png', cloudsTexture => {
   cloudsMesh = new THREE.Mesh(
@@ -89,7 +85,6 @@ new THREE.TextureLoader().load('assets/clouds.png', cloudsTexture => {
   earth.scene().add(cloudsMesh);
 });
 
-// Unified delta-time animation loop (auto-pauses when tab is hidden)
 const CLOUD_ROTATION_RAD_PER_SEC = (-0.3 * Math.PI) / 180;
 let animationRafId = null;
 let lastFrameTime = performance.now();
@@ -129,7 +124,6 @@ document.addEventListener('visibilitychange', () => {
 
 startLoop();
 
-// Pause auto-rotation only while dragging the globe, respecting user's manual toggle
 earthDiv.addEventListener('pointerdown', () => {
   controls.autoRotate = false;
 });

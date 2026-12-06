@@ -53,10 +53,6 @@ function polar2Cartesian(lat, lng, globeRadius, relAltitude) {
   };
 }
 
-/**
- * GPU-instanced pulsing rings layer.
- * Renders all event rings in 1 single draw call with zero per-frame allocations or GC churn.
- */
 export function createPulsingRingsLayer(earth) {
   const globeRadius = earth.getGlobeRadius();
   const curveR = globeRadius * (1 + RING_ALTITUDE);
@@ -103,7 +99,6 @@ export function createPulsingRingsLayer(earth) {
     mesh.count = 0;
     mesh.frustumCulled = false;
     mesh.renderOrder = 1;
-    // Skip raycasting completely on decorative rings
     mesh.raycast = () => {};
 
     earth.scene().add(mesh);

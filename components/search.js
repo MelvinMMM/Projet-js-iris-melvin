@@ -100,7 +100,6 @@ export function initSearch(earth, countriesData, eventsBundle) {
     debounceTimerId = setTimeout(() => renderResults(query), SEARCH_DEBOUNCE_MS);
   });
 
-  // Prevent form submission from reloading the page
   searchInput.form?.addEventListener('submit', e => e.preventDefault());
 
   document.addEventListener('click', e => {

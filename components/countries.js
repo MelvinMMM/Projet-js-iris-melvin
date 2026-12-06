@@ -1,13 +1,43 @@
 import { fetchCountriesGeoJson, fetchCountryDetails } from './api.js';
 
-const TIMEZONE_OVERRIDES = {
-  FRA: 'UTC+01:00',
-  GBR: 'UTC+00:00',
-  USA: 'UTC-05:00',
-  RUS: 'UTC+03:00',
-  AUS: 'UTC+10:00',
-  CHN: 'UTC+08:00',
-  IND: 'UTC+05:30'
+const LOCAL_COUNTRY_METADATA = {
+  FRA: { capital: 'Paris', tz: 'UTC+01:00', lang: 'Français' },
+  ESP: { capital: 'Madrid', tz: 'UTC+01:00', lang: 'Español' },
+  DEU: { capital: 'Berlin', tz: 'UTC+01:00', lang: 'Deutsch' },
+  ITA: { capital: 'Rome', tz: 'UTC+01:00', lang: 'Italiano' },
+  GBR: { capital: 'London', tz: 'UTC+00:00', lang: 'English' },
+  PRT: { capital: 'Lisbon', tz: 'UTC+00:00', lang: 'Português' },
+  BEL: { capital: 'Brussels', tz: 'UTC+01:00', lang: 'Français, Nederlands' },
+  CHE: { capital: 'Bern', tz: 'UTC+01:00', lang: 'Deutsch, Français, Italiano' },
+  NLD: { capital: 'Amsterdam', tz: 'UTC+01:00', lang: 'Nederlands' },
+  POL: { capital: 'Warsaw', tz: 'UTC+01:00', lang: 'Polski' },
+  SWE: { capital: 'Stockholm', tz: 'UTC+01:00', lang: 'Svenska' },
+  NOR: { capital: 'Oslo', tz: 'UTC+01:00', lang: 'Norsk' },
+  USA: { capital: 'Washington, D.C.', tz: 'UTC-05:00', lang: 'English' },
+  CAN: { capital: 'Ottawa', tz: 'UTC-05:00', lang: 'English, Français' },
+  MEX: { capital: 'Mexico City', tz: 'UTC-06:00', lang: 'Español' },
+  BRA: { capital: 'Brasília', tz: 'UTC-03:00', lang: 'Português' },
+  ARG: { capital: 'Buenos Aires', tz: 'UTC-03:00', lang: 'Español' },
+  CHL: { capital: 'Santiago', tz: 'UTC-04:00', lang: 'Español' },
+  COL: { capital: 'Bogotá', tz: 'UTC-05:00', lang: 'Español' },
+  PER: { capital: 'Lima', tz: 'UTC-05:00', lang: 'Español' },
+  JPN: { capital: 'Tokyo', tz: 'UTC+09:00', lang: '日本語' },
+  CHN: { capital: 'Beijing', tz: 'UTC+08:00', lang: '中文' },
+  IND: { capital: 'New Delhi', tz: 'UTC+05:30', lang: 'हिन्दी, English' },
+  KOR: { capital: 'Seoul', tz: 'UTC+09:00', lang: '한국어' },
+  IDN: { capital: 'Jakarta', tz: 'UTC+07:00', lang: 'Bahasa Indonesia' },
+  AUS: { capital: 'Canberra', tz: 'UTC+10:00', lang: 'English' },
+  NZL: { capital: 'Wellington', tz: 'UTC+12:00', lang: 'English, Māori' },
+  RUS: { capital: 'Moscow', tz: 'UTC+03:00', lang: 'Русский' },
+  TUR: { capital: 'Ankara', tz: 'UTC+03:00', lang: 'Türkçe' },
+  MAR: { capital: 'Rabat', tz: 'UTC+01:00', lang: 'العربية, Amazigh' },
+  DZA: { capital: 'Algiers', tz: 'UTC+01:00', lang: 'العربية, Amazigh' },
+  EGY: { capital: 'Cairo', tz: 'UTC+02:00', lang: 'العربية' },
+  ZAF: { capital: 'Pretoria', tz: 'UTC+02:00', lang: 'English, Zulu, Afrikaans' },
+  NGA: { capital: 'Abuja', tz: 'UTC+01:00', lang: 'English' },
+  COD: { capital: 'Kinshasa', tz: 'UTC+01:00', lang: 'Français' },
+  SAU: { capital: 'Riyadh', tz: 'UTC+03:00', lang: 'العربية' },
+  UKR: { capital: 'Kyiv', tz: 'UTC+02:00', lang: 'Українська' }
 };
 
 const ISO2_OVERRIDES = {
@@ -17,10 +47,6 @@ const ISO2_OVERRIDES = {
 
 const HOVER_FETCH_DELAY_MS = 120;
 
-/**
- * Computes an approximate geographic center from a GeoJSON Polygon/MultiPolygon
- * using the largest ring's bounding box (avoids jumping to overseas territories or edge vertices).
- */
 export function computeCountryCentroid(feature) {
   const geom = feature?.geometry;
   if (!geom?.coordinates) return { lat: 0, lng: 0 };
@@ -95,6 +121,7 @@ export async function loadCountries(earth) {
   function renderLocalFallback(feature, iso3) {
     const props = feature.properties || {};
     const iso2 = resolveIso2(props, iso3);
+    const preset = LOCAL_COUNTRY_METADATA[iso3];
 
     if (iso2) {
       countryFlagEl.src = `https://flagcdn.com/w80/${iso2}.png`;
@@ -103,9 +130,9 @@ export async function loadCountries(earth) {
       countryFlagEl.classList.add('hidden');
     }
 
-    const tz = TIMEZONE_OVERRIDES[iso3] || estimateUtcOffset(feature.__centroid?.lng ?? 0);
-    countryTimeEl.textContent = tz;
-    countryLangEl.textContent = props.SUBREGION || props.CONTINENT || 'N/A';
+    const tz = preset?.tz || estimateUtcOffset(feature.__centroid?.lng ?? 0);
+    countryTimeEl.textContent = preset?.capital ? `${preset.capital} (${tz})` : tz;
+    countryLangEl.textContent = preset?.lang || props.SUBREGION || props.CONTINENT || 'N/A';
     countryPopEl.textContent =
       typeof props.POP_EST === 'number' && props.POP_EST > 0
         ? props.POP_EST.toLocaleString()
@@ -118,8 +145,8 @@ export async function loadCountries(earth) {
       countryFlagEl.classList.remove('hidden');
     }
 
-    const capital = data.capital?.[0] || null;
-    const firstTZ = TIMEZONE_OVERRIDES[data.cca3] || data.timezones?.[0] || 'N/A';
+    const capital = data.capital?.[0] || LOCAL_COUNTRY_METADATA[data.cca3]?.capital || null;
+    const firstTZ = LOCAL_COUNTRY_METADATA[data.cca3]?.tz || data.timezones?.[0] || 'N/A';
     countryTimeEl.textContent = capital ? `${capital} (${firstTZ})` : firstTZ;
 
     if (data.languages) {
@@ -135,7 +162,6 @@ export async function loadCountries(earth) {
     .polygonsData(countriesData.features)
     .polygonAltitude(0.006)
     .polygonCapColor(capColorAccessor)
-    // Passing null skips generating thousands of invisible side-wall triangles in three-globe
     .polygonSideColor(() => null)
     .polygonStrokeColor(() => 'rgba(255, 255, 255, 0.12)')
     .polygonCapCurvatureResolution(8)
@@ -164,7 +190,6 @@ export async function loadCountries(earth) {
         isoCode = d.properties.ADM0_A3;
       }
 
-      // Render instant local GeoJSON metadata immediately (0ms latency)
       renderLocalFallback(d, isoCode);
 
       if (!isoCode || isoCode === '-99') return;
