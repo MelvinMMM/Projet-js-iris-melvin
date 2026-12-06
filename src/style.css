@@ -14,18 +14,17 @@ body {
 #globe {
   display: block;
   width: 100%;
-
   min-height: 100%;
 }
 
 .location-info-box {
   position: absolute;
   top: 200px;
-  right: 50px;
-  width: 400px;
-  min-height: 200px;
-  padding: 2rem;
-  background: rgba(30, 58, 138, 0.22);
+  right: 1rem;
+  width: min(380px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 220px);
+  padding: 1.5rem;
+  background: rgba(30, 58, 138, 0.25);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(147, 197, 253, 0.35);
@@ -38,20 +37,51 @@ body {
     inset 0 1px 1px rgba(191, 219, 254, 0.35);
   overflow-y: auto;
   display: none;
+  pointer-events: auto;
+}
+
+.location-info-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 2px solid rgba(147, 197, 253, 0.35);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.location-info-box h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.location-info-close {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  color: white;
+  border-radius: 9999px;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.location-info-close:hover {
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .location-info-box ul {
   list-style: none;
   padding: 0;
   margin: 0;
-}
-
-.location-info-box h2 {
-  margin: 0 0 1.5rem 0;
-  font-size: 20px;
-  font-weight: 700;
-  border-bottom: 2px solid rgba(147, 197, 253, 0.35);
-  padding-bottom: 1rem;
 }
 
 .location-info-box ul li {
@@ -66,13 +96,13 @@ body {
 
 .location-info-box.open {
   display: block;
-  animation: slideIn 0.3s ease-out;
+  animation: slideIn 0.25s ease-out;
 }
 
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateX(20px);
+    transform: translateX(16px);
   }
   to {
     opacity: 1;
@@ -81,7 +111,8 @@ body {
 }
 
 .more-info {
-  border: none;
+  display: inline-block;
+  text-decoration: none;
   background: rgba(59, 130, 246, 0.2);
   backdrop-filter: blur(20px);
   color: white;
@@ -90,8 +121,8 @@ body {
   border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 0.5rem;
+  transition: all 0.25s ease;
+  margin-top: 0.75rem;
 }
 
 .more-info:hover {
@@ -99,11 +130,3 @@ body {
   border-color: rgba(191, 219, 254, 0.65);
   box-shadow: 0 4px 15px rgba(59, 130, 246, 0.35);
 }
-
-.more-info a {
-  color: white;
-  text-decoration: none;
-}
-
-
-
