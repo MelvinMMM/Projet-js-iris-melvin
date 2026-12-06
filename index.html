@@ -4,17 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Event-Horizon</title>
-    <script type="module" crossorigin src="/Projet-js-iris-melvin/assets/index-CNCUukxD.js"></script>
-    <link rel="stylesheet" crossorigin href="/Projet-js-iris-melvin/assets/index-DBkzkd4t.css">
+    <script type="module" crossorigin src="/Projet-js-iris-melvin/assets/index-DgjtdwH3.js"></script>
+    <link rel="modulepreload" crossorigin href="/Projet-js-iris-melvin/assets/three-kbC6EYGA.js">
+    <link rel="modulepreload" crossorigin href="/Projet-js-iris-melvin/assets/globe-CZB9m3FY.js">
+    <link rel="modulepreload" crossorigin href="/Projet-js-iris-melvin/assets/i18n-BjdgR4EO.js">
+    <link rel="stylesheet" crossorigin href="/Projet-js-iris-melvin/assets/index-HcQjuHWA.css">
   </head>
   <body>
     <div id="loading" class="m-auto w-full h-full flex flex-col items-center fixed z-100 transition-opacity duration-1000 ease-in-out justify-center bg-black px-4">
-      <img src="assets/ellipsisLoading.svg" alt="loading" class="object-contain w-20 sm:w-28 md:w-32 lg:w-48" />
+      <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%20preserveAspectRatio='xMidYMid'%20width='200'%20height='200'%20style='shape-rendering:%20auto;%20display:%20block;%20background:%20transparent;'%20xmlns:xlink='http://www.w3.org/1999/xlink'%3e%3cg%3e%3ccircle%20fill='%23050f2c'%20r='10'%20cy='50'%20cx='84'%3e%3canimate%20begin='0s'%20keySplines='0%200.5%200.5%201'%20values='10;0'%20keyTimes='0;1'%20calcMode='spline'%20dur='2.5s'%20repeatCount='indefinite'%20attributeName='r'%3e%3c/animate%3e%3canimate%20begin='0s'%20values='%23050f2c;%233369e7;%2300aeff;%23003666;%23050f2c'%20keyTimes='0;0.25;0.5;0.75;1'%20calcMode='discrete'%20dur='10s'%20repeatCount='indefinite'%20attributeName='fill'%3e%3c/animate%3e%3c/circle%3e%3ccircle%20fill='%23050f2c'%20r='10'%20cy='50'%20cx='16'%3e%3canimate%20begin='0s'%20keySplines='0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201'%20values='0;0;10;10;10'%20keyTimes='0;0.25;0.5;0.75;1'%20calcMode='spline'%20dur='10s'%20repeatCount='indefinite'%20attributeName='r'%3e%3c/animate%3e%3canimate%20begin='0s'%20keySplines='0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201'%20values='16;16;16;50;84'%20keyTimes='0;0.25;0.5;0.75;1'%20calcMode='spline'%20dur='10s'%20repeatCount='indefinite'%20attributeName='cx'%3e%3c/animate%3e%3c/circle%3e%3ccircle%20fill='%23003666'%20r='10'%20cy='50'%20cx='50'%3e%3canimate%20begin='-2.5s'%20keySplines='0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201'%20values='0;0;10;10;10'%20keyTimes='0;0.25;0.5;0.75;1'%20calcMode='spline'%20dur='10s'%20repeatCount='indefinite'%20attributeName='r'%3e%3c/animate%3e%3canimate%20begin='-2.5s'%20keySplines='0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201'%20values='16;16;16;50;84'%20keyTimes='0;0.25;0.5;0.75;1'%20calcMode='spline'%20dur='10s'%20repeatCount='indefinite'%20attributeName='cx'%3e%3c/animate%3e%3c/circle%3e%3ccircle%20fill='%2300aeff'%20r='10'%20cy='50'%20cx='84'%3e%3canimate%20begin='-5s'%20keySplines='0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201'%20values='0;0;10;10;10'%20keyTimes='0;0.25;0.5;0.75;1'%20calcMode='spline'%20dur='10s'%20repeatCount='indefinite'%20attributeName='r'%3e%3c/animate%3e%3canimate%20begin='-5s'%20keySplines='0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201'%20values='16;16;16;50;84'%20keyTimes='0;0.25;0.5;0.75;1'%20calcMode='spline'%20dur='10s'%20repeatCount='indefinite'%20attributeName='cx'%3e%3c/animate%3e%3c/circle%3e%3ccircle%20fill='%233369e7'%20r='10'%20cy='50'%20cx='16'%3e%3canimate%20begin='-7.500000000000001s'%20keySplines='0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201'%20values='0;0;10;10;10'%20keyTimes='0;0.25;0.5;0.75;1'%20calcMode='spline'%20dur='10s'%20repeatCount='indefinite'%20attributeName='r'%3e%3c/animate%3e%3canimate%20begin='-7.500000000000001s'%20keySplines='0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201;0%200.5%200.5%201'%20values='16;16;16;50;84'%20keyTimes='0;0.25;0.5;0.75;1'%20calcMode='spline'%20dur='10s'%20repeatCount='indefinite'%20attributeName='cx'%3e%3c/animate%3e%3c/circle%3e%3cg%3e%3c/g%3e%3c/g%3e%3c!--%20[ldio]%20generated%20by%20https://loading.io%20--%3e%3c/svg%3e" alt="loading" class="object-contain w-20 sm:w-28 md:w-32 lg:w-48" />
     </div>
     <div class="flex h-dvh w-full bg-transparent relative min-h-screen">
       <section class="absolute w-14 sm:w-14 md:w-14 lg:w-24 h-full py-5 md:py-6 px-3 md:px-4 flex flex-col z-10 items-center justify-between">
         <div class="mb-6">
-          <img src="assets/icons8-geographie-30.png" alt="logo" />
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAACl0lEQVR4nM2XzUuUURTGB1HHPiBbNG0q06Aol+6UvtSV1p9Qrd3mPxAEwaS0SwiMnOyDMqda9v3BOK3baAW1s1YFZVCC8Iujj3HnneM7vfZOdOHC3Oec+z7cc+8555lM5n8fwAbgODAKXAdeaNrvEeAY0JImYQdwFfgOLLEyZoHXmnPCluQzAbT/DWEWuAAsAkXgJDAPXAGagUuazSIz2wngLvBTkckmJd0OzABvgKPCjPwJ0Kj1MrF+NwLPgDta9wJvgRKQS0L6AXgIbBHWo5PvDfx+E2u9Tz7dWrcCj4D3NckVXjvpA6ApwCftniO+FcTC7C1MBusmHaBkVxJHbHf6GegDujTttD+AoQDrUuiLEWxIvj0B1g98sZe/Fmm7HkW9xiKwxyO2ME07+JjlqoNXhVq45fVFB58GCl5xsBw86GwoA8MJiIftTh38MLBQUWRUkSwPG5wN5tyXgNju9KuDNwCfgMEQtJJ3y3HerPvpTEDcqT0bHdsUcD4EbgJnHMc2fSSXgNjqgI2dju1sxXtR1SkHZXB13tZHLju2Wc0obr5ob9RWNq4kxOMJiMdjiF9FiW9YGJzQ7NJHtq0j1Dsc2zngWvRxTcU8rv0JiA9oz6Y1cjkfAtbEP8akU2/CdPoWk04DIdgigkPOBmsapxMWkBkHP1JVQGQopFgyxxy8aCIi4xh2/4Mm0VFFLPJRtbD+OrTFvEsaCIGSmncaQsD02GPgZawQkHNOcsVkS6uw7nVIn63SaLWlT4S8JMG23JkU1qcxYu95IPYsvO900j8jjYR9RA/uHnBKrXNCttUymFWI5yWB72tPvmZ444YkUSEi6OcCQW8SGNkWpLvbMmkNVorMoPVTq7cKrU37bdhAqn9h6jV+AeXoP2NIjmoAAAAAAElFTkSuQmCC" alt="logo" />
         </div>
         <div class="absolute bottom-4 left-50 md:left-1/2 -translate-x-1/2 flex flex-row md:flex-col items-center justify-center gap-2">
           <div>
@@ -59,27 +62,27 @@
               <div id="filters-container" class="space-y-2 text-sm text-zinc-100">
                 <div class="flex items-center gap-2">
                   <input type="checkbox" id="wildfires" name="wildfires" value="Wildfires" checked class="accent-[#ff4500] check w-4 h-4 cursor-pointer" />
-                  <label for="wildfires" class="cursor-pointer select-none">Wildfires</label>
+                  <label for="wildfires" class="cursor-pointer select-none" data-i18n="wildfires">Wildfires</label>
                 </div>
                 <div class="flex items-center gap-2">
                   <input type="checkbox" id="volcanoes" name="volcanoes" value="Volcanoes" checked class="accent-[#ff00ff] check w-4 h-4 cursor-pointer" />
-                  <label for="volcanoes" class="cursor-pointer select-none">Volcanoes</label>
+                  <label for="volcanoes" class="cursor-pointer select-none" data-i18n="volcanoes">Volcanoes</label>
                 </div>
                 <div class="flex items-center gap-2">
                   <input type="checkbox" id="severeStorms" name="severe-storms" value="Severe Storms" checked class="accent-[#f0f0f0] check w-4 h-4 cursor-pointer" />
-                  <label for="severeStorms" class="cursor-pointer select-none">Severe Storms</label>
+                  <label for="severeStorms" class="cursor-pointer select-none" data-i18n="severeStorms">Severe Storms</label>
                 </div>
                 <div class="flex items-center gap-2">
                   <input type="checkbox" id="seaLakeIce" name="seaLakeIce" value="Sea/Lake Ice" checked class="accent-[#1e90ff] check w-4 h-4 cursor-pointer" />
-                  <label for="seaLakeIce" class="cursor-pointer select-none">Sea/Lake Ice</label>
+                  <label for="seaLakeIce" class="cursor-pointer select-none" data-i18n="seaLakeIce">Sea/Lake Ice</label>
                 </div>
                 <div class="flex items-center gap-2">
                   <input type="checkbox" id="earthquakes" name="earthquakes" value="Earthquakes" checked class="accent-[#ffd700] check w-4 h-4 cursor-pointer" />
-                  <label for="earthquakes" class="cursor-pointer select-none">Earthquakes</label>
+                  <label for="earthquakes" class="cursor-pointer select-none" data-i18n="earthquakes">Earthquakes</label>
                 </div>
                 <div class="flex items-center gap-2">
                   <input type="checkbox" id="floods" name="floods" value="Floods" checked class="accent-[#00ffff] check w-4 h-4 cursor-pointer" />
-                  <label for="floods" class="cursor-pointer select-none">Floods</label>
+                  <label for="floods" class="cursor-pointer select-none" data-i18n="floods">Floods</label>
                 </div>
               </div>
             </div>
@@ -88,7 +91,7 @@
 
         <div class="relative flex-1 min-w-1 md:min-w-0 md:max-w-sm">
             <form class="w-full">
-            <label for="Search" class="block mb-2.5 text-sm font-medium text-heading sr-only">Search</label>
+            <label for="search" class="block mb-2.5 text-sm font-medium text-heading sr-only">Search</label>
             <div class="relative">
               <div class="absolute inset-y-0 inset-s-0 flex items-center ps-3 pointer-events-none">
               <svg
@@ -106,6 +109,7 @@
               <input
               type="search"
               id="search"
+              data-i18n-placeholder="searchPlaceholder"
               class="block w-full p-2 ps-9 bg-white/10 backdrop-blur-sm border border-zinc-700/80 shadow-2xl text-white text-sm rounded-2xl transition-colors duration-200 placeholder:text-white focus:bg-zinc-800/95 focus:border-white/70 focus:ring-2 focus:ring-white/35 focus:outline-none"
               placeholder="Search"
               required
@@ -140,9 +144,7 @@
           </p>
         </div>
       </div>
-      <div id="location-info-box" class="location-info-box w-full md:w-64 absolute top-4 left-1/2 -translate-x-1/2 p-4 pointer-events-none">
-        <h1>Informations sur l'emplacement</h1>
-      </div>
+      <div id="location-info-box" class="location-info-box"></div>
 
       <main id="globe" class="w-full flex-1 h-full min-h-dvh active:cursor-grabbing"></main>
     </div>
